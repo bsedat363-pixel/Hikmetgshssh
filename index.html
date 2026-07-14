@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Şeyma &amp; Hikmet — Anılarımızı Paylaşın</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Dancing+Script:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF1E7;
+    --cream-2:#F6E4D6;
+    --burgundy:#7A2436;
+    --burgundy-dark:#5A1727;
+    --blush:#F3CFC4;
+    --gold:#C6A05C;
+    --ink:#3E2A2C;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Poppins', sans-serif;
+    background:
+      radial-gradient(circle at 15% 10%, var(--blush) 0%, transparent 35%),
+      radial-gradient(circle at 90% 15%, var(--cream-2) 0%, transparent 40%),
+      var(--cream);
+    color:var(--ink);
+    min-height:100vh;
+    overflow-x:hidden;
+    position:relative;
+  }
+  .float-heart{
+    position:absolute;
+    font-size:22px;
+    color:var(--burgundy);
+    opacity:.35;
+    animation:drift 9s ease-in-out infinite;
+    pointer-events:none;
+  }
+  @keyframes drift{
+    0%,100%{ transform:translateY(0) rotate(-4deg); }
+    50%{ transform:translateY(-18px) rotate(4deg); }
+  }
+  .wrap{
+    max-width:520px;
+    margin:0 auto;
+    padding:38px 22px 60px;
+    position:relative;
+    text-align:center;
+  }
+  .eyebrow{
+    font-family:'Dancing Script', cursive;
+    font-size:22px;
+    color:var(--burgundy);
+    margin-bottom:2px;
+  }
+  .ribbon{
+    display:inline-block;
+    background:linear-gradient(135deg, var(--burgundy), var(--burgundy-dark));
+    color:#fff;
+    font-family:'Playfair Display', serif;
+    font-weight:700;
+    letter-spacing:2px;
+    font-size:15px;
+    padding:9px 26px;
+    border-radius:4px;
+    margin:6px 0 18px;
+    box-shadow:0 6px 16px rgba(90,23,39,.25);
+    position:relative;
+  }
+  h1{
+    font-family:'Playfair Display', serif;
+    font-size:26px;
+    line-height:1.3;
+    margin:0 0 6px;
+    color:var(--ink);
+  }
+  .subtitle{
+    font-size:14.5px;
+    color:#7a5f61;
+    margin:0 0 26px;
+  }
+  .names{
+    font-family:'Dancing Script', cursive;
+    font-size:40px;
+    color:var(--burgundy);
+    margin:2px 0 24px;
+  }
+  .card{
+    background:#fff;
+    border:1.5px dashed var(--gold);
+    border-radius:22px;
+    padding:26px 20px 28px;
+    box-shadow:0 14px 30px rgba(90,23,39,.08);
+    text-align:left;
+  }
+  label{
+    display:block;
+    font-size:12.5px;
+    font-weight:600;
+    color:var(--burgundy);
+    letter-spacing:.4px;
+    margin:0 0 6px;
+  }
+  input[type="text"], textarea{
+    width:100%;
+    font-family:'Poppins', sans-serif;
+    font-size:14px;
+    padding:11px 13px;
+    border:1.5px solid var(--cream-2);
+    background:var(--cream);
+    border-radius:12px;
+    margin-bottom:16px;
+    resize:none;
+    color:var(--ink);
+  }
+  input[type="text"]:focus, textarea:focus{
+    outline:none;
+    border-color:var(--gold);
+  }
+  textarea{ min-height:78px; }
+
+  .file-btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    width:100%;
+    padding:14px;
+    border-radius:14px;
+    border:2px solid var(--blush);
+    background:linear-gradient(135deg,#fff,var(--cream));
+    color:var(--burgundy);
+    font-weight:600;
+    font-size:14px;
+    cursor:pointer;
+    margin-bottom:14px;
+    transition:.2s;
+  }
+  .file-btn:hover{ border-color:var(--gold); background:var(--cream-2); }
+  input[type="file"]{ display:none; }
+
+  .previews{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:16px;
+  }
+  .preview-item{
+    width:64px; height:64px;
+    border-radius:10px;
+    overflow:hidden;
+    background:var(--cream-2);
+    display:flex; align-items:center; justify-content:center;
+    font-size:22px;
+    border:1px solid var(--blush);
+  }
+  .preview-item img, .preview-item video{
+    width:100%; height:100%; object-fit:cover;
+  }
+
+  .send-btn{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:16px;
+    background:linear-gradient(135deg, var(--burgundy), var(--burgundy-dark));
+    color:#fff;
+    font-family:'Playfair Display', serif;
+    font-weight:700;
+    font-size:16px;
+    letter-spacing:.5px;
+    cursor:pointer;
+    box-shadow:0 10px 22px rgba(90,23,39,.3);
+    transition:.2s transform;
+    position:relative;
+  }
+  .send-btn:active{ transform:scale(.97); }
+  .send-btn:disabled{ opacity:.6; cursor:default; }
+
+  .status{
+    margin-top:16px;
+    font-size:13.5px;
+    min-height:18px;
+  }
+  .status.ok{ color:#2e7d4f; font-weight:600; }
+  .status.err{ color:#b3261e; font-weight:600; }
+
+  .footer-note{
+    margin-top:28px;
+    font-size:13px;
+    color:#8a6b6d;
+    border:1.5px solid var(--blush);
+    border-radius:14px;
+    padding:12px 16px;
+    background:#fff;
+  }
+
+  .burst{
+    position:fixed; inset:0;
+    pointer-events:none;
+    z-index:50;
+  }
+  .burst span{
+    position:absolute;
+    font-size:20px;
+    animation:pop 1.4s ease-out forwards;
+  }
+  @keyframes pop{
+    0%{ transform:translateY(0) scale(.4); opacity:0; }
+    15%{ opacity:1; }
+    100%{ transform:translateY(-140px) scale(1.1); opacity:0; }
+  }
+</style>
+</head>
+<body>
+
+  <span class="float-heart" style="top:6%; left:6%;">♥</span>
+  <span class="float-heart" style="top:12%; right:8%; animation-delay:1.5s;">✦</span>
+  <span class="float-heart" style="top:70%; left:4%; animation-delay:3s;">♥</span>
+  <span class="float-heart" style="top:80%; right:6%; animation-delay:2s;">✦</span>
+
+  <div class="wrap">
+    <div class="eyebrow">Bu güzel günümüzde</div>
+    <div class="ribbon">ANILARINIZI BİZİMLE PAYLAŞIN</div>
+    <div class="names">Şeyma &amp; Hikmet</div>
+    <p class="subtitle">Çekin, yükleyin, bizi güldürün! En doğal, en güzel anlarınızı bekliyoruz 🌸</p>
+
+    <form class="card" id="memoryForm">
+      <label for="guestName">Adınız (opsiyonel)</label>
+      <input type="text" id="guestName" placeholder="Örn. Ayşe Teyze">
+
+      <label for="guestMsg">Bize güzel bir mesaj bırakın</label>
+      <textarea id="guestMsg" placeholder="İyi ki varsınız! Nice mutluluklara..."></textarea>
+
+      <label>Fotoğraf / Video</label>
+      <button type="button" class="file-btn" id="fileTrigger">📷 Fotoğraf / Video Seç</button>
+      <input type="file" id="fileInput" accept="image/*,video/*" multiple>
+
+      <div class="previews" id="previews"></div>
+
+      <button type="submit" class="send-btn" id="sendBtn">🌸 Gönder 🌸</button>
+      <div class="status" id="statusText"></div>
+    </form>
+
+    <div class="footer-note">
+      💕 Anılarınızı paylaştıkça bu gün daha da güzel olacak!
+    </div>
+  </div>
+
+<script>
+/* =====================================================================
+   AYARLAR — kendi Telegram bot bilgilerinizi buraya girin
+   1) Telegram'da @BotFather ile konuşup "/newbot" yazarak bot oluşturun,
+      size bir TOKEN verecek.
+   2) Botu bir gruba/kanala ekleyin ya da botla özelden konuşun, sonra
+      https://api.telegram.org/bot<TOKEN>/getUpdates adresine gidip
+      "chat":{"id": ...} değerini bulun. Bu, CHAT_ID'niz olacak.
+   ===================================================================== */
+const TELEGRAM_BOT_TOKEN = "8897536773:AAEIyIoJ9jkiX0UvkQBqJwcr-GxQLAaxzUo";
+const TELEGRAM_CHAT_ID   = "6980925509";
+
+const fileInput   = document.getElementById('fileInput');
+const fileTrigger = document.getElementById('fileTrigger');
+const previews     = document.getElementById('previews');
+const form         = document.getElementById('memoryForm');
+const sendBtn       = document.getElementById('sendBtn');
+const statusText   = document.getElementById('statusText');
+
+fileTrigger.addEventListener('click', () => fileInput.click());
+
+fileInput.addEventListener('change', () => {
+  previews.innerHTML = '';
+  [...fileInput.files].forEach(file => {
+    const item = document.createElement('div');
+    item.className = 'preview-item';
+    if(file.type.startsWith('image/')){
+      const img = document.createElement('img');
+      img.src = URL.createObjectURL(file);
+      item.appendChild(img);
+    } else if(file.type.startsWith('video/')){
+      item.textContent = '🎬';
+    } else {
+      item.textContent = '📎';
+    }
+    previews.appendChild(item);
+  });
+  fileTrigger.textContent = fileInput.files.length
+    ? `📷 ${fileInput.files.length} dosya seçildi`
+    : '📷 Fotoğraf / Video Seç';
+});
+
+function heartBurst(){
+  const burst = document.createElement('div');
+  burst.className = 'burst';
+  const icons = ['💐','🌸','💕','✨','🌹'];
+  for(let i=0;i<14;i++){
+    const s = document.createElement('span');
+    s.textContent = icons[Math.floor(Math.random()*icons.length)];
+    s.style.left = (10 + Math.random()*80) + '%';
+    s.style.bottom = '10%';
+    s.style.animationDelay = (Math.random()*.5)+'s';
+    burst.appendChild(s);
+  }
+  document.body.appendChild(burst);
+  setTimeout(()=>burst.remove(), 1600);
+}
+
+async function sendToTelegram(file, caption){
+  const isVideo = file.type.startsWith('video/');
+  const endpoint = isVideo ? 'sendVideo' : 'sendPhoto';
+  const fd = new FormData();
+  fd.append('chat_id', TELEGRAM_CHAT_ID);
+  fd.append(isVideo ? 'video' : 'photo', file);
+  if(caption) fd.append('caption', caption);
+  const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/${endpoint}`, {
+    method:'POST',
+    body: fd
+  });
+  const data = await res.json();
+  if(!data.ok) throw new Error(data.description || 'Telegram gönderim hatası');
+}
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const files = [...fileInput.files];
+  const name = document.getElementById('guestName').value.trim();
+  const message = document.getElementById('guestMsg').value.trim();
+
+  if(files.length === 0){
+    statusText.className = 'status err';
+    statusText.textContent = 'Lütfen en az bir fotoğraf veya video seçin.';
+    return;
+  }
+
+  if(TELEGRAM_BOT_TOKEN === 'BOT_TOKEN_BURAYA'){
+    statusText.className = 'status err';
+    statusText.textContent = 'Site henüz kurulmadı: lütfen TELEGRAM_BOT_TOKEN ve TELEGRAM_CHAT_ID bilgilerini index.html içine ekleyin.';
+    return;
+  }
+
+  sendBtn.disabled = true;
+  statusText.className = 'status';
+  statusText.textContent = 'Gönderiliyor... 🌸';
+
+  try{
+    const caption = `${name ? name + ' — ' : ''}${message}`.trim() || 'Şeyma & Hikmet için bir anı 💕';
+    for(let i=0; i<files.length; i++){
+      await sendToTelegram(files[i], i === 0 ? caption : '');
+    }
+
+    statusText.className = 'status ok';
+    statusText.textContent = 'Teşekkürler! Anınız gönderildi 💐';
+    heartBurst();
+    form.reset();
+    previews.innerHTML = '';
+    fileTrigger.textContent = '📷 Fotoğraf / Video Seç';
+  }catch(err){
+    statusText.className = 'status err';
+    statusText.textContent = 'Bir şeyler ters gitti, lütfen tekrar deneyin. (' + err.message + ')';
+  }finally{
+    sendBtn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
